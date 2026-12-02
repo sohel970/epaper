@@ -1,4 +1,4 @@
-"""বাংলাদেশ প্রতিদিনের আজকের পাতাগুলো নামিয়ে PDF বানায়, docs/data/editions.json লেখে।
+"""বাংলাদেশ প্রতিদিনের আজকের পাতাগুলো নামিয়ে PDF বানায়, data/editions.json লেখে।
 Playwright দিয়ে আসল ব্রাউজারের মতো পেজ খুলে ছবির লিংক ধরে, তাই টাইমস্ট্যাম্পওয়ালা লিংক নিজেই পেয়ে যায়।
 """
 import asyncio, datetime, json, os, re, shutil
@@ -6,7 +6,7 @@ import img2pdf
 from playwright.async_api import async_playwright
 
 TODAY = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=6))).date()  # ঢাকার তারিখ
-OUT, KEEP_DAYS, MAX_PAGES = "docs/data", 7, 40
+OUT, KEEP_DAYS, MAX_PAGES = "data", 7, 40
 
 # নতুন পত্রিকা যোগ করতে এখানে আরেকটা এন্ট্রি দিন (viewer_url ও img_prefix দরকার)
 PAPERS = [{
@@ -53,7 +53,7 @@ async def fetch_paper(ctx, p):
         return None
     pdf = f"{folder}/{p['id']}-{day}.pdf"
     open(pdf, "wb").write(img2pdf.convert(files))
-    rel = lambda x: x.replace("docs/", "", 1)
+    rel = lambda x: x
     return {**{k: p[k] for k in ("id", "name", "name_bn", "lang", "type")},
             "pdf": rel(pdf), "pages": [rel(x) for x in files]}
 

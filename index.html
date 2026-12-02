@@ -17,9 +17,9 @@ button,.btn{font:inherit;cursor:pointer;border:0;border-radius:12px;background:v
 input[type=search]{width:100%;font:inherit;padding:13px 16px;border-radius:16px;border:1px solid var(--bd);background:var(--card);color:var(--tx);margin:10px 0}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px}.chips button{border-radius:20px;white-space:nowrap;border:1px solid var(--bd);background:var(--card)}
 .chips .on{background:var(--tx);color:var(--bg)}
-.item{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;margin-top:10px}
-.logo{width:64px;height:48px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;flex:none}
-.meta{flex:1;min-width:0}.nm{font-weight:700;font-size:18px}.sub{color:var(--mu);font-size:14px}
+.item{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:12px;margin-top:10px}
+.logo{width:48px;height:48px;border-radius:10px;display:grid;place-items:center;color:#fff;font-weight:700;font-size:18px;flex:none}
+.meta{flex:1;min-width:130px}.nm{font-weight:700;font-size:18px}.sub{color:var(--mu);font-size:14px}
 .rd{background:var(--ac);color:#fff;font-weight:600}.star{background:none;font-size:22px;padding:4px 8px;color:var(--mu)}.star.on{color:#f5b301}
 #v{position:fixed;inset:0;background:var(--bg);display:none;flex-direction:column;z-index:5;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 #v.open{display:flex}#v .top{padding:10px 12px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bd)}
@@ -37,7 +37,7 @@ input[type=search]{width:100%;font:inherit;padding:13px 16px;border-radius:16px;
 
 <div id="v"><div class="top"><button class="ic" id="bk">←</button><div class="meta"><div class="nm" id="vn"></div><div class="sub" id="vp"></div></div><button class="ic" id="sh">⇪</button></div>
 <div id="stage"><img id="img" alt=""></div>
-<div class="bot"><button class="ic" id="nx">→</button><input type="range" id="sl" min="1" value="1"><button class="ic" id="pv">←</button></div></div>
+<div class="bot"><button class="ic" id="pv">←</button><input type="range" id="sl" min="1" value="1"><button class="ic" id="nx">→</button></div></div>
 <div id="t"></div>
 
 <script>
@@ -97,6 +97,6 @@ $("bk").onclick=function(){$("v").classList.remove("open")};
 $("stage").ondblclick=function(){$("stage").classList.toggle("z")};
 $("sh").onclick=function(){var d={title:cur.name,text:cur.name+" - আজকের ই-পেপার",url:location.href};
   if(navigator.share)navigator.share(d).catch(function(){});else if(navigator.clipboard){navigator.clipboard.writeText(location.href);toast("লিংক কপি হয়েছে")}};
-document.onkeydown=function(e){if(!cur||!$("v").classList.contains("open"))return;if(e.key==="ArrowLeft")go(1);if(e.key==="ArrowRight")go(-1);if(e.key==="Escape")$("bk").click()};
+document.onkeydown=function(e){if(!cur||!$("v").classList.contains("open"))return;if(e.key==="ArrowLeft")go(-1);if(e.key==="ArrowRight")go(1);if(e.key==="Escape")$("bk").click()};
 $("th").onclick=function(){var r=document.documentElement,d=r.getAttribute("data-theme")==="dark";r.setAttribute("data-theme",d?"light":"dark")};
 </script></body></html>
